@@ -1,0 +1,86 @@
+/* Custom Cyber-Security Theme */
+body {
+    background-color: #0d1117; /* Deep Dark Background */
+    color: #c9d1d9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Styling */
+h1 {
+    color: #58a6ff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #30363d;
+    padding-bottom: 10px;
+}
+
+/* Dashboard Cards */
+.card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #58a6ff;
+}
+
+/* Tables for Logs */
+.table {
+    color: #c9d1d9;
+    background-color: #161b22;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #21262d;
+    color: #58a6ff;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #0d1117;
+}
+
+/* Status Badges */
+.badge-danger {
+    background-color: #da3633;
+    color: white;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    box-shadow: 0 0 10px rgba(218, 54, 51, 0.5); /* Glow Effect */
+}
+
+/* Animations for Alerts */
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.live-alert {
+    color: #ff7b72;
+    font-weight: bold;
+    animation: blink 1.5s infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #58a6ff;
+}

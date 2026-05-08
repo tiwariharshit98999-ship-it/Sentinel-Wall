@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Access | System Root</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --bg-dark: #05070a;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* Matrix Rain Background Effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+
+        .honeypot-container {
+            width: 80%;
+            max-width: 900px;
+            background: rgba(10, 15, 20, 0.9);
+            border: 1px solid var(--neon-green);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            padding: 20px;
+            position: relative;
+        }
+
+        .terminal-header {
+            border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-body {
+            height: 400px;
+            overflow-y: auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .typing-text {
+            border-right: 2px solid var(--neon-green);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--neon-green); } }
+
+        .access-granted {
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-green);
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .system-log { color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="matrix-bg"></div>
+
+<div class="honeypot-container">
+    <div class="terminal-header">
+        <div>
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+        </div>
+        <div class="small">SSH: root@internal_server_01</div>
+    </div>
+
+    <div class="terminal-body" id="terminal">
+        <p>> Initializing Breach Protocol...</p>
+        <p class="system-log">[INFO] Bypassing AI-Defense Firewalls...</p>
+        <p class="system-log">[INFO] Brute forcing encryption keys...</p>
+        <p class="typing-text">> ACCESS GRANTED: 192.168.31.46 (Internal Node)</p>
+        <p>> ------------------------------------------</p>
+        <div class="access-granted">
+            <h1>🔓 SYSTEM COMPROMISED</h1>
+        </div>
+        <p class="mt-4">> Fetching sensitive data blocks...</p>
+        <p class="system-log">> user_credentials_dump.sql [RECEIVED]</p>
+        <p class="system-log">> internal_config_v4.json [RECEIVED]</p>
+        <p class="system-log">> root_private_key.pem [FAILED - RE-TRYING]</p>
+        <p class="mt-3">> Waiting for further commands...</p>
+        <p id="cursor">> <span class="typing-text">_</span></p>
+    </div>
+</div>
+
+<script>
+    // Fake typing effect for logs
+    const terminal = document.getElementById('terminal');
+    const messages = [
+        "> Scanning database schema...",
+        "> 420 tables found.",
+        "> Extracting 'admin' table data...",
+        "> WARNING: Trace detected from admin node.",
+        "> Counter-measures deployed.",
+        "> Download complete. File saved to /tmp/hack_dump.zip"
+    ];
+
+    let i = 0;
+    function addLog() {
+        if (i < messages.length) {
+            const p = document.createElement('p');
+            p.className = "system-log";
+            p.innerHTML = messages[i];
+            terminal.appendChild(p);
+            terminal.scrollTop = terminal.scrollHeight;
+            i++;
+            setTimeout(addLog, 2000);
+        }
+    }
+    
+    setTimeout(addLog, 4000);
+</script>
+
+</body>
+</html>

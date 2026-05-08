@@ -1,0 +1,11 @@
+text,label
+"search=iphone",0
+"id=10&user=test",0
+"SELECT * FROM users",1
+"<script>alert('Hacked')</script>",1
+"admin' OR 1=1 --",1
+"login?user=admin&pass=123",0
+"DROP TABLE users",1
+"<img src=x onerror=alert(1)>",1
+"contact us at mail@test.com",0
+"union select null, version()",1

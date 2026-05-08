@@ -1,0 +1,26 @@
+AI_Cyber_Defense/
+├── app.py
+├── attacks.db
+├── blacklist.json
+├── cyber_ai_model.pkl
+├── database.db
+├── generate_structure.py
+├── main.py
+├── model_trainer.py
+├── project_structure.txt
+├── README.md
+├── requirements.txt
+└── vectorizer.pkl
+├── data/
+│   └── malicious_phrases.csv
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   ├── js/
+│   │   └── dashboard.js
+├── templates/
+│   ├── blocked.html
+│   ├── dashboard.html
+│   ├── honeypot.html
+│   └── index.html

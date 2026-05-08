@@ -1,0 +1,29 @@
+# Python cache
+_pycache_/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+Lib/
+Scripts/
+include/
+pyvenv.cfg
+CACHEDIR.TAG
+
+# IDE settings
+.idea/
+.vscode/
+
+# Environment variables
+.env
+
+# Databases (local testing)
+*.db
+
+# AI model binaries
+*.pkl
+
+# Logs and temp files
+*.log
+*.tmp
